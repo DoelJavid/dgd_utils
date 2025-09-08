@@ -1,0 +1,124 @@
+[gd_scene load_steps=3 format=3 uid="uid://bh82ywuusxf8d"]
+
+[ext_resource type="Script" uid="uid://bp6487yjrmxpm" path="res://examples/score_keeper/example.gd" id="1_fwb0a"]
+[ext_resource type="Script" uid="uid://bakluog5dr2mw" path="res://services/score_keeper.gd" id="2_ktj2i"]
+
+[node name="Example" type="Node2D"]
+script = ExtResource("1_fwb0a")
+
+[node name="ScoreKeeper" type="Node" parent="."]
+script = ExtResource("2_ktj2i")
+metadata/_custom_type_script = "uid://bakluog5dr2mw"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="Root" type="Control" parent="CanvasLayer"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ScoreDisplay" type="Label" parent="CanvasLayer/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.5
+offset_top = -24.5
+offset_right = -38.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Score
+0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HiscoreDisplay" type="Label" parent="CanvasLayer/Root"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 38.5
+offset_top = -24.5
+offset_right = 121.5
+offset_bottom = 24.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Hiscore
+0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="AddScoreButton" type="Button" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 64.5
+offset_right = -12.5
+offset_bottom = 95.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Add Score"
+
+[node name="ResetScoreButton" type="Button" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -147.5
+offset_top = 104.5
+offset_right = -12.5
+offset_bottom = 135.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Reset Score"
+
+[node name="SaveScoreButton" type="Button" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 12.5
+offset_top = 64.5
+offset_right = 147.5
+offset_bottom = 95.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Save Hiscore"
+
+[node name="ClearHiscoreButton" type="Button" parent="CanvasLayer/Root"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 12.5
+offset_top = 104.5
+offset_right = 147.5
+offset_bottom = 135.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Clear Hiscore"
+
+[connection signal="pressed" from="CanvasLayer/Root/AddScoreButton" to="." method="_on_add_score_pressed"]
+[connection signal="pressed" from="CanvasLayer/Root/ResetScoreButton" to="." method="_on_reset_score_pressed"]
+[connection signal="pressed" from="CanvasLayer/Root/SaveScoreButton" to="." method="_on_save_score_pressed"]
+[connection signal="pressed" from="CanvasLayer/Root/ClearHiscoreButton" to="." method="_on_clear_hiscore_pressed"]
